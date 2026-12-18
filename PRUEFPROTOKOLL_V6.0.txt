@@ -1,0 +1,182 @@
+PRÜFPROTOKOLL V6.0 – Production Management System
+18.12.2026
+
+Ausgangsbasis: V5.9-Vollpaket. Keine betrieblichen Daten in Testdaten oder ZIP.
+Prüfverfahren: Chromium mit tatsächlicher Oberfläche, simuliertem IndexedDB-Backend; V5.9-Datenbanksnapshot für Kompatibilitätsprüfung.
+149/149 automatisierte Prüfungen bestanden. Native Safari-/IndexedDB-, Offline-Service-Worker-, GitHub-Pages-Update- und HEIC-/Kamera-Tests offen.
+JavaScript-Syntax aller Laufzeitdateien geprüft. Keine vollständige Produktionsfreigabe.
+
+======================================================================
+test_v60 | 22 bestanden
+PASS V5.3 migration all five data groups
+PASS original, rescue and recovery preserved
+PASS actual task dialog save
+PASS new task persisted independently
+PASS old localStorage stays exact
+PASS stable snapshot revalidation
+PASS record-level update only
+PASS forced recovery point
+PASS rollback on injected transaction error
+PASS retry after rollback
+PASS production save
+PASS duplicate OEE rejected
+PASS restore backup atomic
+PASS raw diagnostic dump
+PASS repeat boot does not reimport legacy
+PASS ten point rotation with original retained
+PASS invalid imported backup rejected
+PASS revision conflict blocks stale writer
+PASS no page errors
+PASS fresh install
+PASS malformed legacy
+PASS partially damaged legacy
+22 Prüfungen bestanden (Testdouble, keine native IndexedDB).
+
+======================================================================
+performance | 18 bestanden
+PASS V5.6 original baseline saved
+BASELINE reminder DOM cards 10
+BASELINE series DOM cards 10
+PASS existing DB revision unchanged, no legacy reimport
+PASS all database stores unchanged after version switch
+PASS 4000 reminders: at most 10 cards and correct pager
+PASS reminder next page
+PASS 150 series: at most 10 cards
+PASS series next page
+PASS calendar all month counts equal direct reference
+PASS calendar week jump correct
+PASS project name search still finds all tasks
+PASS pending search cannot redraw hidden screen after navigation
+PASS work search indexed
+PASS work index refreshed after save
+PASS production search and linked source lookup
+PASS Pareto all dates includes complete history
+PASS large database intact after work edit
+PASS local performance measurements available
+PASS no browser page errors
+18 zusätzliche Prüfungen bestanden (simulierte Datenbank).
+
+======================================================================
+test_cockpit_v60 | 23 bestanden
+PASS home quick link and actual counts
+PASS home click opens cockpit and active navigation
+PASS correct four KPI values
+PASS weighted 30 day OEE = 80%, open faults 1
+PASS missing OEE not displayed as 0 or 100%
+PASS open events exclude done
+PASS layout 320x568: no horizontal overflow, nav visible and actionable
+PASS layout 375x667: no horizontal overflow, nav visible and actionable
+PASS layout 390x844: no horizontal overflow, nav visible and actionable
+PASS layout 430x932: no horizontal overflow, nav visible and actionable
+PASS layout 844x390: no horizontal overflow, nav visible and actionable
+PASS layout 1024x768: no horizontal overflow, nav visible and actionable
+PASS fault quick entry opens real editor
+PASS KVP quick entry opens real editor
+PASS OEE details exact line and 30 day filter
+PASS existing handover report and export preserved
+PASS existing engineering module links preserved
+PASS existing analysis links preserved
+PASS KPI opens actual record list
+PASS maintenance KPI filters due records
+PASS KVP KPI filters active records
+PASS read-only UI leaves database unchanged
+PASS no JavaScript page errors
+23 Cockpit-Prüfungen bestanden (simulierte Datenbank).
+
+======================================================================
+test_engineering_settings_v60 | 27 bestanden
+PASS settings initial three primary actions
+PASS no duplicate backup controls visible
+PASS retained recovery and technical export
+PASS settings 320x568 without overflow
+PASS settings 390x844 without overflow
+PASS settings 430x932 without overflow
+PASS settings 844x390 without overflow
+PASS recovery expands and history is visible
+PASS manual recovery created and expansion preserved
+PASS original backup, import, calendar and print handlers are reachable
+PASS integrity button works
+PASS RPN calculation before 120 after 32
+PASS invalid FMEA scores rejected
+PASS SPC decimal comma, spec counts, I limits
+PASS invalid SPC sample rejected
+PASS inverted SPC spec rejected
+PASS single SPC sample no control limit
+PASS SMED absolute and relative downtime change
+PASS 8D close without evidence blocked
+PASS SPC live preview and chart
+PASS SPC real UI saves and chart in list
+PASS all four new record types stored and roundtrip validated
+PASS new data survives restart
+PASS future backups fail safely
+PASS diagnosis matches verified knowledge only plus recorded faults
+PASS diagnosis UI labels source reliability
+PASS no JavaScript runtime errors
+27 neue Prüfungen bestanden (simulierte IndexedDB).
+
+======================================================================
+test_photos_v60 | 28 bestanden
+PASS initial photo area collapsed
+PASS compressed image 1600px and JPEG
+PASS photo edits uncommitted
+PASS enlarge image
+PASS photo editor 320x568 no horizontal overflow
+PASS photo editor 390x844 no horizontal overflow
+PASS photo editor 430x932 no horizontal overflow
+PASS photo editor 844x390 no horizontal overflow
+PASS actual work UI persists caption and photo
+PASS list displays photo count
+PASS JSON export/import full image roundtrip
+PASS restart retains attachment
+PASS cancel discards image removal
+PASS over-limit selection rejected intact
+PASS SVG excluded
+PASS multiple local images and limit reached
+PASS three persisted images
+PASS backup recovery point includes images
+PASS remove and save persists only remaining images
+PASS restore restores removed image
+PASS invalid backup MIME, duplicate, oversize and malformed JPEG rejected
+PASS old records remain without added empty field
+PASS optional production metadata collapsed
+PASS KVP later phases collapsed
+PASS production image and hidden metadata both saved
+PASS rare follow-up actions collapsed
+PASS all five data groups roundtrip and image count
+PASS no JavaScript runtime errors
+28 neue Bild- und Formulartests bestanden (simulierte IndexedDB).
+
+======================================================================
+parameters | 31 bestanden
+PASS legacy SPC without added profile field
+PASS no fabricated parameter settings
+PASS reference required for release
+PASS reversed limits reject save
+PASS profile creation saved with revision and real entered values
+PASS documented out-of-tolerance actual shown
+PASS SPC imports profile name, unit, station and bounds
+PASS linked limits locked
+PASS inclusive boundaries and individual NIO
+PASS SPC dialog fits 320px
+PASS SPC dialog fits 390px
+PASS SPC dialog fits 844px
+PASS stored historical snapshot
+PASS revision inherits identity but resets release
+PASS draft keeps released revision active
+PASS new active revision does not change older SPC
+PASS existing bound SPC cannot rebind
+PASS archive prevents use in new SPC
+PASS backup preserves all revisions and profile linkage
+PASS tampered snapshot rejected
+PASS duplicate revision rejected
+PASS restart retains history
+PASS asset timeline contains legacy and new entries
+PASS global search includes tasks, faults, projects, notes
+PASS 7-day technical report exact period and line
+PASS report renders documented minutes and missing OEE
+PASS no bounds never claims I.O.
+PASS verified error code requires source
+PASS manufacturer lookup in verified diagnostics
+PASS draft code not surfaced as verified
+PASS no errors
+31 V6.0 Prüfungen bestanden (simulierte IndexedDB).

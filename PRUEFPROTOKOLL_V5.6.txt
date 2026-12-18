@@ -1,0 +1,65 @@
+AUFGABENPLANER V5.6 – PRÜFPROTOKOLL
+18.12.2026 | Grundlage: V5.5-Vollpaket
+Umgebung: Chromium 390 x 844, tatsächliche UI, simulierte Datenbank und
+lokaler Speicher. Navigation zu https://planner.test/ wurde blockiert
+(ERR_BLOCKED_BY_ADMINISTRATOR). Keine native IndexedDB-/Safari-/Offline-Freigabe.
+
+REGRESSIONSSUITE (22/22 bestanden)
+1. V5.3-Migration aller fünf Datengruppen
+2. Erhaltung von Original, Rettungsstand und Recovery
+3. Aufgabe über reales Dialogformular speichern
+4. Neuer Datensatz dauerhaft im simulierten Backend
+5. Alt-localStorage unverändert
+6. Stabilität der Snapshot-Validierung
+7. Einzeländerung schreibt nur einen betroffenen Datensatz
+8. Manueller Wiederherstellungspunkt
+9. Rollback bei injiziertem Transaktionsfehler
+10. Wiederholung nach Rollback
+11. Produktionsdaten speichern
+12. Doppelte OEE-Schichtdaten ablehnen
+13. Atomare Wiederherstellung
+14. Rohdaten-Diagnoseexport
+15. Kein erneuter Import des Altbestands beim Start
+16. Sicherungsrotation auf zehn Punkte, Original erhalten
+17. Ungültige Importsicherung abweisen
+18. Revisionskonflikt blockiert veralteten Schreiber
+19. Keine Browser-Seitenfehler in geprüften Fällen
+20. Neuinstallation
+21. Nicht lesbarer Altbestand blockiert Migration
+22. Teilweise beschädigter Altbestand: Original erhalten
+
+ZUSATZSUITE (18/18 bestanden)
+1. Original-V5.5-Paket: Bestand mit 4000 Aufgaben gespeichert
+2. V5.6 liest bestehende Revision, kein Altimport trotz kaputtem localStorage
+3. Alle vier DB-Stores nach Versionswechsel unverändert
+4. Erinnerungsliste 3200 aktive Einträge, maximal 10 Karten, korrekte Seitenzahl
+5. Erinnerungs-Paginierung nächste Seite
+6. 150 Terminserien, maximal 10 Karten, korrekte Seitenzahl
+7. Terminserien-Paginierung nächste Seite
+8. Kalender-Monatszahlen gegen direkte Referenzberechnung
+9. Kalenderwochen-Sprung korrekt
+10. Suche nach Projektnamen findet alle 20 zugeordneten Aufgaben
+11. Verzögerte Suche zeichnet nach Navigation nicht versteckte Ansicht neu
+12. Arbeitsbuchsuche mit 800 Störungseinträgen
+13. Arbeitsbuchindex nach Statusänderung aktualisiert
+14. Produktionssuche und Quellverknüpfung mit 200 Produktionseinträgen
+15. Pareto-Gesamtzeitraum enthält vollständige Historie
+16. Datenbank nach Arbeitsbucheintrag-Änderung vollständig erhalten
+17. Lokale Laufzeitmessungen verfügbar
+18. Keine Browser-Seitenfehler in geprüften Fällen
+
+VERGLEICH V5.5 / V5.6, IDENTISCHE SYNTHETISCHE DATEN
+Aufgaben: 4000; davon 3200 aktiv. 200 Projekte, 1 Notiz, 800 Arbeitsbuch- und
+200 Produktionseinträge, 150 Terminserien. Keine echten Betriebsdaten.
+Erinnerungsansicht: 3200 -> 10 erzeugte Karten pro Seite (-99,6875 %).
+Terminserienansicht: 150 -> 10 erzeugte Karten pro Seite (-93,3333 %).
+Das sind gemessene DOM-Kartenanzahlen, keine gemessenen iPhone-Zeitgewinne.
+Alle Einträge bleiben per Pager zugänglich. Datenbankrevision unverändert
+beim Start; alle Stores verglichen. Original-V5.5-Änderung übernommen.
+
+40/40 automatisierte Funktionsprüfungen in beiden Suiten bestanden.
+Separate statische Prüfungen: JavaScript-Syntax aller Laufzeitdateien,
+Service-Worker-Shell-Referenzen, Manifest-ID/Startadresse und DB-Name
+unverändert, ZIP-Integrität. Nicht in 40 Funktionsprüfungen eingerechnet.
+Offen: tatsächliches iPhone, native IndexedDB, echte Mehrfensterkonkurrenz,
+Offline-Start, Service-Worker-Wechsel, Apple-Kalender-Import.

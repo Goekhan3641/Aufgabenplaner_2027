@@ -1,0 +1,51 @@
+PRÜFPROTOKOLL – Aufgabenplaner V5.3
+===================================
+Methode: Chromium (390 × 844, de-DE), DOM-Bedienung und direkte JS-Tests,
+simuliertes localStorage. Keine echte iOS-/HTTPS-/Offline-Abnahme.
+Ergebnis der letzten vollständigen Testausführung:
+PASS Start und Migration V5.2
+PASS Original-Rückfallstand
+PASS Aufgabe per Dialog gespeichert
+PASS OEE Referenz
+PASS OEE ungültige Werte
+PASS OEE Dublette blockiert
+PASS CSV Formel-Schutz auch Leerzeichen
+PASS Keine 500er Kürzung
+PASS Defekter Sicherungsbereich abgelehnt
+PASS Doppelte Arbeitsbuch-ID abgelehnt
+PASS Übergabe andere Schicht gleicher Tag
+PASS Übergabe alle 20 offenen Störungen
+PASS Keine zukünftigen Maßnahmen im Bericht
+PASS Pareto neueste Meldung nach Uhrzeit
+PASS Serie doppelte Datumseinträge einzeln exportiert
+PASS Serienregel mit Ausnahmedatum
+PASS Navigation home
+PASS Navigation calendar
+PASS Navigation tasks
+PASS Navigation work
+PASS Navigation menu
+PASS Produktionsansicht kvp
+PASS Produktionsansicht analysis
+PASS Produktionsansicht experiment
+PASS Produktionsansicht knowledge
+PASS Produktionsansicht maintenance
+PASS Produktionsansicht oee
+PASS Produktionsansicht pareto
+PASS Produktionsansicht savings
+PASS Keine horizontale Überbreite Start
+PASS Störung über echten Dialog gespeichert
+PASS OEE-Dialog speichert Dezimalkomma
+PASS Wartung angelegt
+PASS Wartung ohne Befund abgelehnt
+PASS Wartungshistorie gespeichert
+PASS Wartungshistorie >200 ohne Kürzung
+PASS JSON Roundtrip aller Bereiche
+PASS Schreibkonflikt erkannt, aktueller Speicher unverändert
+PASS Rettung Original unverändert
+PASS Vorhandene andere Rettungskopie nicht überschrieben
+PASS Keine JavaScript-Laufzeitfehler
+41/41 bestanden
+
+Ergänzend: node --check für planner-v53.js, production-v53.js und sw.js.
+Keine JavaScript-Laufzeitfehler in den Testfällen. Keine echte Multi-Tab- oder
+atomare Transaktionsprüfung; Schreibkonflikt durch externe Speicheränderung simuliert.

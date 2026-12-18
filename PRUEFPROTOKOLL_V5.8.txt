@@ -1,0 +1,111 @@
+V5.8 – Prüfprotokoll
+Grundlage: Aufgabenplaner_2027_V5.7_iPhone_VOLLPaket.zip
+22 Datenbank-/Regressionstests, 18 Performance-/V5.7-Kompatibilitätstests,
+23 Cockpit-Tests, 27 neue Engineering-/Sicherungstests = 90 bestandene Tests.
+Testplattform: Chromium via Playwright, simulierte IndexedDB (mock-indexeddb.js).
+Die tatsächliche UI wurde mit den Skripten und CSS der V5.8 aufgebaut.
+Native Navigation zu einem Test-Origin wurde durch ERR_BLOCKED_BY_ADMINISTRATOR
+verhindert. Native IndexedDB, Service-Worker-Update, iOS-Dateidialoge/Share-Sheet
+und Safari-Offlinebetrieb bleiben offene Geräteprüfungen. Kein Produktionsfreigabenachweis.
+
+Testausgaben:
+--- v58base.log ---
+PASS V5.3 migration all five data groups
+PASS original, rescue and recovery preserved
+PASS actual task dialog save
+PASS new task persisted independently
+PASS old localStorage stays exact
+PASS stable snapshot revalidation
+PASS record-level update only
+PASS forced recovery point
+PASS rollback on injected transaction error
+PASS retry after rollback
+PASS production save
+PASS duplicate OEE rejected
+PASS restore backup atomic
+PASS raw diagnostic dump
+PASS repeat boot does not reimport legacy
+PASS ten point rotation with original retained
+PASS invalid imported backup rejected
+PASS revision conflict blocks stale writer
+PASS no page errors
+PASS fresh install
+PASS malformed legacy
+PASS partially damaged legacy
+22 Prüfungen bestanden (Testdouble, keine native IndexedDB).
+--- v58perf.log ---
+PASS V5.6 original baseline saved
+BASELINE reminder DOM cards 10
+BASELINE series DOM cards 10
+PASS existing DB revision unchanged, no legacy reimport
+PASS all database stores unchanged after version switch
+PASS 4000 reminders: at most 10 cards and correct pager
+PASS reminder next page
+PASS 150 series: at most 10 cards
+PASS series next page
+PASS calendar all month counts equal direct reference
+PASS calendar week jump correct
+PASS project name search still finds all tasks
+PASS pending search cannot redraw hidden screen after navigation
+PASS work search indexed
+PASS work index refreshed after save
+PASS production search and linked source lookup
+PASS Pareto all dates includes complete history
+PASS large database intact after work edit
+PASS local performance measurements available
+PASS no browser page errors
+18 zusätzliche Prüfungen bestanden (simulierte Datenbank).
+--- v58cock.log ---
+PASS home quick link and actual counts
+PASS home click opens cockpit and active navigation
+PASS correct four KPI values
+PASS weighted 30 day OEE = 80%, open faults 1
+PASS missing OEE not displayed as 0 or 100%
+PASS open events exclude done
+PASS layout 320x568: no horizontal overflow, nav visible and actionable
+PASS layout 375x667: no horizontal overflow, nav visible and actionable
+PASS layout 390x844: no horizontal overflow, nav visible and actionable
+PASS layout 430x932: no horizontal overflow, nav visible and actionable
+PASS layout 844x390: no horizontal overflow, nav visible and actionable
+PASS layout 1024x768: no horizontal overflow, nav visible and actionable
+PASS fault quick entry opens real editor
+PASS KVP quick entry opens real editor
+PASS OEE details exact line and 30 day filter
+PASS existing handover report and export preserved
+PASS existing engineering module links preserved
+PASS existing analysis links preserved
+PASS KPI opens actual record list
+PASS maintenance KPI filters due records
+PASS KVP KPI filters active records
+PASS read-only UI leaves database unchanged
+PASS no JavaScript page errors
+23 Cockpit-Prüfungen bestanden (simulierte Datenbank).
+--- v58eng.log ---
+PASS settings initial three primary actions
+PASS no duplicate backup controls visible
+PASS retained recovery and technical export
+PASS settings 320x568 without overflow
+PASS settings 390x844 without overflow
+PASS settings 430x932 without overflow
+PASS settings 844x390 without overflow
+PASS recovery expands and history is visible
+PASS manual recovery created and expansion preserved
+PASS original backup, import, calendar and print handlers are reachable
+PASS integrity button works
+PASS RPN calculation before 120 after 32
+PASS invalid FMEA scores rejected
+PASS SPC decimal comma, spec counts, I limits
+PASS invalid SPC sample rejected
+PASS inverted SPC spec rejected
+PASS single SPC sample no control limit
+PASS SMED absolute and relative downtime change
+PASS 8D close without evidence blocked
+PASS SPC live preview and chart
+PASS SPC real UI saves and chart in list
+PASS all four new record types stored and roundtrip validated
+PASS new data survives restart
+PASS future backups fail safely
+PASS diagnosis matches verified knowledge only plus recorded faults
+PASS diagnosis UI labels source reliability
+PASS no JavaScript runtime errors
+27 neue Prüfungen bestanden (simulierte IndexedDB).

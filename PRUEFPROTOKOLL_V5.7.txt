@@ -1,0 +1,76 @@
+PRÜFPROTOKOLL V5.7 | 18.12.2026
+63 bestandene Prüfungen; Chromium, simulierte Datenbank.
+
+PASS V5.3 migration all five data groups
+PASS original, rescue and recovery preserved
+PASS actual task dialog save
+PASS new task persisted independently
+PASS old localStorage stays exact
+PASS stable snapshot revalidation
+PASS record-level update only
+PASS forced recovery point
+PASS rollback on injected transaction error
+PASS retry after rollback
+PASS production save
+PASS duplicate OEE rejected
+PASS restore backup atomic
+PASS raw diagnostic dump
+PASS repeat boot does not reimport legacy
+PASS ten point rotation with original retained
+PASS invalid imported backup rejected
+PASS revision conflict blocks stale writer
+PASS no page errors
+PASS fresh install
+PASS malformed legacy
+PASS partially damaged legacy
+22 Prüfungen bestanden (Testdouble, keine native IndexedDB).
+
+PASS V5.6 original baseline saved
+BASELINE reminder DOM cards 10
+BASELINE series DOM cards 10
+PASS existing DB revision unchanged, no legacy reimport
+PASS all database stores unchanged after version switch
+PASS 4000 reminders: at most 10 cards and correct pager
+PASS reminder next page
+PASS 150 series: at most 10 cards
+PASS series next page
+PASS calendar all month counts equal direct reference
+PASS calendar week jump correct
+PASS project name search still finds all tasks
+PASS pending search cannot redraw hidden screen after navigation
+PASS work search indexed
+PASS work index refreshed after save
+PASS production search and linked source lookup
+PASS Pareto all dates includes complete history
+PASS large database intact after work edit
+PASS local performance measurements available
+PASS no browser page errors
+18 zusätzliche Prüfungen bestanden (simulierte Datenbank).
+
+PASS home quick link and actual counts
+PASS home click opens cockpit and active navigation
+PASS correct four KPI values
+PASS weighted 30 day OEE = 80%, open faults 1
+PASS missing OEE not displayed as 0 or 100%
+PASS open events exclude done
+PASS layout 320x568: no horizontal overflow, nav visible and actionable
+PASS layout 375x667: no horizontal overflow, nav visible and actionable
+PASS layout 390x844: no horizontal overflow, nav visible and actionable
+PASS layout 430x932: no horizontal overflow, nav visible and actionable
+PASS layout 844x390: no horizontal overflow, nav visible and actionable
+PASS layout 1024x768: no horizontal overflow, nav visible and actionable
+PASS fault quick entry opens real editor
+PASS KVP quick entry opens real editor
+PASS OEE details exact line and 30 day filter
+PASS existing handover report and export preserved
+PASS existing engineering module links preserved
+PASS existing analysis links preserved
+PASS KPI opens actual record list
+PASS maintenance KPI filters due records
+PASS KVP KPI filters active records
+PASS read-only UI leaves database unchanged
+PASS no JavaScript page errors
+23 Cockpit-Prüfungen bestanden (simulierte Datenbank).
+
+Native Navigation: ERR_BLOCKED_BY_ADMINISTRATOR. Safari, native IndexedDB, Service-Worker und Offline-Start nicht verifiziert.
+JavaScript-Syntax aller Laufzeitdateien, 12 Cache-Dateien plus Service Worker vorhanden, Manifest/App-ID und DB-Name geprüft.

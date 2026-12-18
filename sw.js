@@ -1,6 +1,6 @@
 const CACHE_PREFIX = 'aurora-planner:' + self.registration.scope + ':';
-const CACHE = CACHE_PREFIX + '5.6.0';
-const SHELL = ['./index.html', './performance-v56.js', './database-v56.js', './planner-v56.css', './planner-v56.js', './production-v56.js', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
+const CACHE = CACHE_PREFIX + '5.7.0';
+const SHELL = ['./index.html', './cockpit-v57.js', './cockpit-v57.css', './performance-v57.js', './database-v57.js', './planner-v57.css', './planner-v57.js', './production-v57.js', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
 const absolute = p => new URL(p, self.registration.scope).href;
 self.addEventListener('install', event => event.waitUntil((async () => {
   const c = await caches.open(CACHE);

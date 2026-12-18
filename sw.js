@@ -1,5 +1,5 @@
-const CACHE='aurora-planner-4.1.0';
-const SHELL=['./index.html','./planner-v41.css','./planner-v41.js','./manifest.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png'];
+const CACHE='aurora-planner-4.3.0';
+const SHELL=['./index.html','./planner-v43.css','./planner-v43.js','./manifest.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png'];
 const absolute=p=>new URL(p,self.registration.scope).href;
 self.addEventListener('install',event=>event.waitUntil((async()=>{const c=await caches.open(CACHE);await c.addAll(SHELL.map(p=>new Request(absolute(p),{cache:'reload'})));await self.skipWaiting();})()));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{await self.clients.claim();await Promise.all((await caches.keys()).filter(k=>k.startsWith('aurora-planner-')&&k!==CACHE).map(k=>caches.delete(k)));})()));

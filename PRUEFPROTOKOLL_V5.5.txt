@@ -1,0 +1,37 @@
+PRÜFPROTOKOLL – V5.5 | 18.12.2026
+Basis V5.3 (vollständiges ZIP); keine Betriebsdaten im Paket.
+
+22 Prüfungen erfolgreich (Chromium, 390x844, Testdouble für IndexedDB und
+localStorage; die tatsächliche App-Logik und Aufgabenmaske wurden ausgeführt):
+01 Migration aller fünf Datengruppen und Schichtfolge
+02 Original, alte Rettungskopie und Sicherungsarchiv erhalten
+03 Aufgabe über tatsächlichen Dialog gespeichert
+04 Neuer Datensatz im Backend vorhanden
+05 localStorage unverändert
+06 Datenstruktur erneut validiert
+07 Nur geänderter Datensatz geschrieben
+08 Manueller Wiederherstellungspunkt
+09 Simulierter Transaktionsfehler: alter Stand erhalten
+10 Erfolgreicher erneuter Schreibversuch
+11 Produktionseintrag gespeichert
+12 Doppelter OEE-Schichtdatensatz abgelehnt
+13 Wiederherstellung aus Sicherung
+14 Rohdaten-Diagnoseexport
+15 Wiederholte Initialisierung importiert Altbestand nicht erneut
+16 Rotation auf zehn Punkte, Original erhalten
+17 Ungültige Sicherung abgewiesen
+18 Veraltete Revision wird als Konflikt abgewiesen
+19 Keine Seitenfehler in geprüfter Testsequenz
+20 Neuinstallation ohne Altbestand
+21 Nicht lesbarer Altbestand führt zu Schreibblockade, kein leeres Überschreiben
+22 Teilweise beschädigter Altbestand: gültige Einträge und Original erhalten
+
+Zusätzlich: JavaScript-Syntaxprüfung aller vier Skripte und ZIP-Integrität.
+Nicht getestet: echte IndexedDB-Transaktionen, Quota-Verhalten, Safari/iPhone,
+Service-Worker-Installation und Cache-Wechsel, Offline-Start, native App-Neustarts,
+parallele echte Browserfenster, Leistung bei großen Datenmengen sowie sämtliche
+alten UI-Workflows. Der Testdouble simuliert Transaktionsabbruch und Revisions-
+konflikt; daraus folgt keine native Browser-Freigabe. HTTP(S)- und file-Navigation
+wurden durch die Testumgebung blockiert.
+
+FREIGABE: Testkandidat. Vor Produktivnutzung Installationscheckliste abarbeiten.
